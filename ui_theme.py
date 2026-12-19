@@ -44,5 +44,29 @@ def apply_theme():
       [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width:min(100%,140px)!important; flex:1 1 140px!important; }
       [data-testid="stVerticalBlockBorderWrapper"] { padding:.5rem!important; }
     }
+    /* Retail storefront header and polish */
+    [data-testid="stDecoration"], [data-testid="stToolbar"], [data-testid="stStatusWidget"] { display:none!important; }
+    header[data-testid="stHeader"] { background:transparent; height:2rem; }
+    .block-container { padding-top:2.2rem!important; }
+    .brand { display:flex; align-items:center; gap:8px; white-space:nowrap; font-size:1.4rem; letter-spacing:-.055em; }
+    .brand-mark { flex-shrink:0; box-shadow:0 3px 14px #ffe16a33; }
+    .stApp { background:radial-gradient(ellipse at top right,#20232c 0%,#101114 48%); }
+    [data-testid="stTextInput"] input { border-radius:12px; background:#24262c; border:1px solid #50545f; min-height:2.9rem; color:white; }
+    [data-testid="stVerticalBlockBorderWrapper"] { box-shadow:0 4px 18px #0003; transition:transform .18s, border-color .18s; }
+    [data-testid="stVerticalBlockBorderWrapper"]:hover { border-color:#777b87; transform:translateY(-2px); }
+    [data-testid="stVerticalBlockBorderWrapper"] img { width:100%; object-fit:cover; }
+    .hero { border-radius:22px; box-shadow:0 12px 32px #0004; }
+    .section-label h2 { font-weight:750; }
+    .discount { background:#164c38; padding:3px 7px; border-radius:6px; }
+    .market-strip { background:#272a32; color:#fff; border:1px solid #41444d; }
+    [data-testid="stButton"] button { border-radius:12px; }
+    @media(max-width:768px) {
+      .brand { font-size:1.05rem; white-space:normal; }
+      .block-container { padding-top:1.6rem!important; }
+      .hero { min-height:180px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      [data-testid="stVerticalBlockBorderWrapper"] { transition:none; }
+    }
     </style>
     """, unsafe_allow_html=True)
