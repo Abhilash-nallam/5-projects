@@ -32,5 +32,34 @@ def apply_theme():
     @media (prefers-reduced-motion:reduce) {
       .stButton > button { transition:none; }
     }
+    /* Marketplace visual system */
+    .stApp { background:#f1f4f8; }
+    .block-container { max-width:1500px; padding-top:1rem; }
+    [data-testid="stSidebar"] { background:#fff; }
+    .market-strip { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#174aab; color:white; padding:12px 20px; border-radius:12px; margin-bottom:14px; }
+    .market-strip span { font-size:.85rem; color:#e5efff; }
+    .hero { min-height:260px; border-radius:14px; padding:clamp(24px,4vw,56px); background:linear-gradient(100deg,rgba(15,31,69,.95),rgba(21,47,86,.45)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    .hero h1 { color:white; font-size:clamp(2rem,4.5vw,3.8rem)!important; }
+    .hero .eyebrow { color:#ffda56; }
+    .section-label { border:0; margin:1.25rem 0 .65rem; padding:0; }
+    .section-label h2 { font-size:1.45rem!important; color:#18253a; }
+    [data-testid="stVerticalBlockBorderWrapper"] { background:white; border:1px solid #e1e6ee; border-radius:14px; box-shadow:0 2px 8px #172b4d0b; }
+    [data-testid="stVerticalBlockBorderWrapper"] img { border-radius:9px; object-fit:cover; }
+    .product-title { font-weight:650; font-size:1.05rem; color:#172b4d; }
+    .price { font-size:1.2rem; color:#172b4d; }
+    .discount { color:#087b45; }
+    .stButton > button[kind="primary"] { background:#ffce32!important; border-color:#ffce32!important; color:#172b4d!important; font-weight:700; }
+    .stButton > button[kind="primary"]:hover { background:#f3bd16!important; }
+    .promo { background:#ffdc63; }
+    .dark-promo { background:#174aab; color:white; }
+    .dark-promo .eyebrow { color:#dce8ff; }
+    .brand { color:#174aab; }
+    .brand-mark { background:#ffdc63; color:#174aab; }
+    .stTextInput input { border:1px solid #c4d0e1; background:white; color:#172b4d; }
+    @media (max-width:700px) {
+      .market-strip { flex-wrap:wrap; }
+      .hero { min-height:220px; }
+      .block-container { padding-left:.75rem; padding-right:.75rem; }
+    }
     </style>
     """, unsafe_allow_html=True)
