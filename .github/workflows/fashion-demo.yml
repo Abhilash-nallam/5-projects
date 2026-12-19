@@ -1,0 +1,54 @@
+name: Fashion Streamlit temporary demo
+on:
+  push:
+    branches: [project-fashion]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fashion-temporary-demo
+  cancel-in-progress: true
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Check Python source
+        run: python -m compileall -q app.py ui_theme.py database.py models.py services.py invoice.py utils.py
+      - name: Start Streamlit and temporary public tunnel
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o /tmp/cloudflared
+          chmod +x /tmp/cloudflared
+          export FASHION_DATABASE_URL=sqlite:////tmp/fashion_demo.db
+          python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false > /tmp/streamlit.log 2>&1 &
+          app_pid=$!
+          trap 'kill "${tunnel_pid:-}" "$app_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8501/_stcore/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8501/_stcore/health >/dev/null
+          /tmp/cloudflared tunnel --url http://127.0.0.1:8501 --no-autoupdate > /tmp/tunnel.log 2>&1 &
+          tunnel_pid=$!
+          url=""
+          for i in $(seq 1 60); do
+            url=$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/tunnel.log | head -n 1 || true)
+            if [ -n "$url" ]; then break; fi
+            sleep 2
+          done
+          if [ -z "$url" ]; then cat /tmp/tunnel.log; exit 1; fi
+          echo "Temporary public demo URL: $url"
+          echo "### Temporary public demo" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url" >> "$GITHUB_STEP_SUMMARY"
+          echo "Available only while this job runs (about 25 minutes). Use fictional data only." >> "$GITHUB_STEP_SUMMARY"
+          sleep 1500
