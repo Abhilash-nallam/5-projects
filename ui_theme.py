@@ -14,6 +14,9 @@ def apply_theme():
     .stButton > button, .stDownloadButton > button { border-radius:12px; font-weight:600; transition:transform .15s ease, box-shadow .15s ease; }
     .stButton > button:hover { transform:translateY(-1px); box-shadow:0 4px 12px #233b2b20; }
     .stButton > button:focus-visible { outline:3px solid #759a5e; outline-offset:2px; }
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] span { color:#182d24; }
+    [data-testid="stSidebar"] [data-baseweb="select"] * { color:#182d24; }
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p { color:#4b5a50; }
     .hero { box-shadow:0 14px 32px #263c291a; overflow:hidden; }
     .hero h1 { font-size:clamp(2.2rem,5vw,4.5rem)!important; }
     .section-label { margin-top:1.7rem; }
