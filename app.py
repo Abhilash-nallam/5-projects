@@ -193,7 +193,7 @@ with SessionLocal() as db:
 
 header_left, header_search, header_bag = st.columns([2.2, 4.4, 1.2], vertical_alignment="center")
 with header_left:
-    st.markdown('<div class="brand"><span class="brand-mark">F</span>&nbsp;Fashion at Your Doorstep</div>', unsafe_allow_html=True)
+    st.markdown('<div class="brand"><span class="brand-mark">F</span>&nbsp;Fashion<span style="color:#ffe16a">Fast</span></div>', unsafe_allow_html=True)
 with header_search:
     top_search = st.text_input(
         "Search",
