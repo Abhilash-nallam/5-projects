@@ -123,48 +123,35 @@ def render_product_cards(products: list[Product], columns: int = 4, section: str
                         key=f"{section}_size_{product.id}",
                         label_visibility="collapsed",
                     )
-                    left, right = st.columns([3, 1])
-                    with left:
-                        if st.button(
-                            "Add to bag",
-                            key=f"{section}_add_{product.id}",
-                            type="primary",
-                            use_container_width=True,
-                            disabled=product.stock <= 0,
-                        ):
-                            try:
-                                with SessionLocal() as db:
-                                    customer = get_customer(db)
-                                    add_to_cart(db, customer.id, product.id, selected_size)
-                                st.toast(f"{product.name} added to your bag.")
-                            except ValueError as error:
-                                st.error(str(error))
-                    if st.button("Buy now", key=f"{section}_buy_{product.id}", use_container_width=True, disabled=product.stock <= 0):
-                            try:
-                                with SessionLocal() as db:
-                                    customer = get_customer(db)
-                                    add_to_cart(db, customer.id, product.id, selected_size)
-                                st.session_state.checkout_phase = "address"
-                                st.session_state.checkout_key = uuid.uuid4().hex
-                                set_page("Checkout")
-                                st.rerun()
-                            except ValueError as error:
-                                st.error(str(error))
-                        with right:
-                        with SessionLocal() as db:
-                            customer = get_customer(db)
-                            wished = is_wishlisted(db, customer.id, product.id)
-                        if st.button(
-                            "♥" if wished else "♡",
-                            key=f"{section}_wish_{product.id}",
-                            help="Remove from wishlist" if wished else "Add to wishlist",
-                            use_container_width=True,
-                        ):
+                    if st.button("Add to bag", key=f"{section}_add_{product.id}", type="primary", use_container_width=True, disabled=product.stock <= 0):
+                        try:
                             with SessionLocal() as db:
                                 customer = get_customer(db)
-                                now_wished = toggle_wishlist(db, customer.id, product.id)
-                            st.toast("Saved to wishlist." if now_wished else "Removed from wishlist.")
+                                add_to_cart(db, customer.id, product.id, selected_size)
+                            st.toast(f"{product.name} added to your bag.")
+                        except ValueError as error:
+                            st.error(str(error))
+                    if st.button("Buy now", key=f"{section}_buy_{product.id}", use_container_width=True, disabled=product.stock <= 0):
+                        try:
+                            with SessionLocal() as db:
+                                customer = get_customer(db)
+                                add_to_cart(db, customer.id, product.id, selected_size)
+                            st.session_state.checkout_phase = "address"
+                            st.session_state.checkout_key = uuid.uuid4().hex
+                            set_page("Checkout")
                             st.rerun()
+                        except ValueError as error:
+                            st.error(str(error))
+                    with SessionLocal() as db:
+                        customer = get_customer(db)
+                        wished = is_wishlisted(db, customer.id, product.id)
+                    if st.button("♥" if wished else "♡", key=f"{section}_wish_{product.id}", help="Toggle wishlist", use_container_width=True):
+                        with SessionLocal() as db:
+                            customer = get_customer(db)
+                            now_wished = toggle_wishlist(db, customer.id, product.id)
+                        st.toast("Saved to wishlist." if now_wished else "Removed from wishlist.")
+                        st.rerun()
+
 
 
 def cart_context():
