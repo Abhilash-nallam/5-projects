@@ -61,5 +61,39 @@ def apply_theme():
       .hero { min-height:220px; }
       .block-container { padding-left:.75rem; padding-right:.75rem; }
     }
+    /* Responsive shopping experience */
+    .block-container { padding-top:1.1rem; padding-bottom:4rem; }
+    .market-strip { background:linear-gradient(100deg,#123b86,#2463d2); box-shadow:0 4px 12px #174aab22; }
+    .hero { min-height:230px; border-radius:20px; }
+    .hero h1 { line-height:1.08!important; }
+    .section-label { margin-top:1.4rem; }
+    [data-testid="stVerticalBlockBorderWrapper"] { transition:box-shadow .18s ease; }
+    [data-testid="stVerticalBlockBorderWrapper"]:hover { box-shadow:0 5px 20px #172b4d1c; }
+    [data-testid="stButton"] button, [data-testid="stDownloadButton"] button { min-height:2.65rem; }
+    .price { font-size:1.2rem; font-weight:750; }
+    .product-title { font-size:1.05rem; line-height:1.3; }
+    .discount { color:#087b45; font-weight:700; }
+    .stTextInput input { min-height:2.8rem; }
+    .shop-nav { display:flex; flex-wrap:wrap; gap:6px; }
+    .track-steps { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .track-step { padding:7px 11px; border-radius:20px; background:#edf0f4; color:#596579; font-size:.8rem; }
+    .track-step.done { background:#d9f4e5; color:#12613a; font-weight:700; }
+    @media (max-width:768px) {
+      .block-container { padding-left:.8rem!important; padding-right:.8rem!important; }
+      .hero { min-height:180px; padding:20px; }
+      .hero h1 { font-size:2rem!important; }
+      .hero p { font-size:.9rem; }
+      .market-strip { padding:10px 12px; }
+      [data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:.55rem; }
+      [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: min(100%, 140px)!important; flex:1 1 140px!important; }
+      [data-testid="stVerticalBlockBorderWrapper"] { padding:.55rem!important; }
+      [data-testid="stButton"] button { min-height:2.7rem; }
+      .brand { font-size:1.1rem; }
+    }
+    @media (max-width:420px) {
+      .block-container { padding-left:.55rem!important; padding-right:.55rem!important; }
+      .hero { min-height:150px; }
+      .hero h1 { font-size:1.7rem!important; }
+    }
     </style>
     """, unsafe_allow_html=True)
