@@ -522,7 +522,12 @@ elif page == "Checkout":
     else:
         totals = calculate_totals(db, items, st.session_state.coupon_code)
         phase = st.session_state.checkout_phase
-        st.markdown(f"**1. Delivery details**　›　**2. Delivery area**　›　**3. Demo payment**")
+        phase_index = {"address": 0, "delivery": 1, "payment": 2}.get(phase, 0)
+        st.progress((phase_index + 1) / 3, text=["Step 1 of 3 · Delivery details", "Step 2 of 3 · Delivery area", "Step 3 of 3 · Demo payment"][phase_index])
+        st.markdown('<div class="track-steps">' + "".join(
+            f'<span class="track-step {"done" if i <= phase_index else ""}">{label}</span>'
+            for i, label in enumerate(["Address", "Delivery", "Payment"])
+        ) + '</div>', unsafe_allow_html=True)
         st.markdown("---")
         if phase == "address":
             st.subheader("Where should we bring it?")
@@ -726,12 +731,11 @@ elif page == "Orders & tracking":
             st.write(f"Delivery to {order.house_number}, {order.street}, {order.city} {order.pin_code}")
             active_index = ORDER_STATUSES.index(order.status) if order.status in ORDER_STATUSES else 0
             st.progress((active_index + 1) / len(ORDER_STATUSES), text=f"Current status · {order.status}")
-            steps = st.columns(len(ORDER_STATUSES))
-            for index, (step_col, status) in enumerate(zip(steps, ORDER_STATUSES)):
-                step_col.markdown(
-                    f'<div class="{"step-active" if index <= active_index else "step-muted"}">{status}</div>',
-                    unsafe_allow_html=True,
-                )
+            steps_html = "".join(
+                f'<span class="track-step {"done" if index <= active_index else ""}">{"✓ " if index <= active_index else ""}{status}</span>'
+                for index, status in enumerate(ORDER_STATUSES)
+            )
+            st.markdown(f'<div class="track-steps">{steps_html}</div>', unsafe_allow_html=True)
             if order.status != "Delivered":
                 if st.button("Advance demo tracking", key=f"advance_{order.id}"):
                     with SessionLocal() as db:
