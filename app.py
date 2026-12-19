@@ -39,6 +39,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+from ui_theme import apply_theme
+
 init_db()
 st.session_state.setdefault("page", "Home")
 st.session_state.setdefault("coupon_code", "")
@@ -203,6 +205,8 @@ def cart_context():
     return db, customer, items
 
 
+apply_theme()
+
 with st.sidebar:
     st.markdown('<div class="brand"><span class="brand-mark">F</span>&nbsp;fashion, fast.</div>', unsafe_allow_html=True)
     st.caption("YOUR LOCAL STYLE EDIT")
@@ -225,7 +229,7 @@ with st.sidebar:
     )
     st.markdown("---")
     st.caption("DEMO STORE · FICTIONAL STOCK & DELIVERY")
-    st.caption("Payments are simulated. No real money is charged.")
+    st.caption("Payments are simulated. No real money is charged. Use fictional details only; this demo is shared.")
 
 with SessionLocal() as db:
     customer = get_customer(db)
@@ -253,7 +257,7 @@ if page == "Home":
         """
         <section class="hero">
           <div class="eyebrow">Good style, closer than ever</div>
-          <h1>Fashion at your doorstep in 15–20 minutes.</h1>
+          <h1>Your style, delivered in 15–20 minutes.</h1>
           <p>Discover independent local edits, everyday essentials and pieces worth going out for — delivered from a store near you.</p>
         </section>
         """,
