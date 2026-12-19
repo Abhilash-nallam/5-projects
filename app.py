@@ -36,7 +36,7 @@ st.set_page_config(
     page_title="Fashion at Your Doorstep",
     page_icon="✦",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 from ui_theme import apply_theme
@@ -135,7 +135,7 @@ def set_page(page: str) -> None:
     st.session_state.navigation_target = page
 
 
-def render_product_cards(products: list[Product], columns: int = 4) -> None:
+def render_product_cards(products: list[Product], columns: int = 4, section: str = "catalog") -> None:
     if not products:
         st.info("No products match these filters. Try adjusting your search.")
         return
@@ -162,14 +162,14 @@ def render_product_cards(products: list[Product], columns: int = 4) -> None:
                     selected_size = st.selectbox(
                         "Size",
                         size_options,
-                        key=f"size_{product.id}",
+                        key=f"{section}_size_{product.id}",
                         label_visibility="collapsed",
                     )
                     left, right = st.columns([3, 1])
                     with left:
                         if st.button(
                             "Add to bag",
-                            key=f"add_{product.id}",
+                            key=f"{section}_add_{product.id}",
                             type="primary",
                             use_container_width=True,
                             disabled=product.stock <= 0,
@@ -187,7 +187,7 @@ def render_product_cards(products: list[Product], columns: int = 4) -> None:
                             wished = is_wishlisted(db, customer.id, product.id)
                         if st.button(
                             "♥" if wished else "♡",
-                            key=f"wish_{product.id}",
+                            key=f"{section}_wish_{product.id}",
                             help="Remove from wishlist" if wished else "Add to wishlist",
                             use_container_width=True,
                         ):
@@ -244,6 +244,7 @@ with header_search:
         placeholder="Search outfits, brands, footwear...",
         label_visibility="collapsed",
         key="global_search",
+        on_change=lambda: set_page("Shop"),
     )
 with header_bag:
     if st.button(f"Bag  ·  {cart_count}", use_container_width=True):
@@ -253,18 +254,19 @@ st.markdown("---")
 
 
 if page == "Home":
+    st.markdown('<div class="market-strip"><b>✦ FASHION MARKET</b><span>Demo storefront · Local delivery in 15–20 min</span></div>', unsafe_allow_html=True)
     st.markdown(
         """
         <section class="hero">
-          <div class="eyebrow">Good style, closer than ever</div>
-          <h1>Your style, delivered in 15–20 minutes.</h1>
-          <p>Discover independent local edits, everyday essentials and pieces worth going out for — delivered from a store near you.</p>
+          <div class="eyebrow">✦ THE STYLE SALE · DEMO</div>
+          <h1>Big style. Small prices.</h1>
+          <p>Explore fashion, footwear and accessories from nearby stores. Discover your next favourite in minutes.</p>
         </section>
         """,
         unsafe_allow_html=True,
     )
     categories = ["Men", "Women", "Kids", "Footwear", "Accessories", "Ethnic Wear", "Sportswear"]
-    st.markdown('<div class="section-label"><h2>Shop the edit</h2></div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-label"><h2>Shop by category</h2></div>', unsafe_allow_html=True)
     category_cols = st.columns(len(categories))
     for col, category_name in zip(category_cols, categories):
         with col:
@@ -299,8 +301,8 @@ if page == "Home":
             ).unique()
         )
         stores = list(db.scalars(select(Store).order_by(Store.name)))
-    st.markdown('<div class="section-label"><h2>Trending now</h2></div>', unsafe_allow_html=True)
-    render_product_cards(featured)
+    st.markdown('<div class="section-label"><h2>Trending deals</h2></div>', unsafe_allow_html=True)
+    render_product_cards(featured, section="trending")
     promo_a, promo_b = st.columns(2)
     with promo_a:
         st.markdown(
@@ -313,9 +315,9 @@ if page == "Home":
             unsafe_allow_html=True,
         )
     st.markdown('<div class="section-label"><h2>Just landed</h2></div>', unsafe_allow_html=True)
-    render_product_cards(new_arrivals)
+    render_product_cards(new_arrivals, section="arrivals")
     st.markdown('<div class="section-label"><h2>Neighbourhood best sellers</h2></div>', unsafe_allow_html=True)
-    render_product_cards(best_sellers)
+    render_product_cards(best_sellers, section="bestsellers")
     st.markdown('<div class="section-label"><h2>Stores around you</h2></div>', unsafe_allow_html=True)
     store_cols = st.columns(len(stores))
     for col, store in zip(store_cols, stores):
