@@ -181,6 +181,17 @@ def render_product_cards(products: list[Product], columns: int = 4, section: str
                                 st.toast(f"{product.name} added to your bag.")
                             except ValueError as error:
                                 st.error(str(error))
+                    if st.button("Buy now", key=f"{section}_buy_{product.id}", use_container_width=True, disabled=product.stock <= 0):
+                        try:
+                            with SessionLocal() as db:
+                                customer = get_customer(db)
+                                add_to_cart(db, customer.id, product.id, selected_size)
+                            st.session_state.checkout_phase = "address"
+                            st.session_state.checkout_key = uuid.uuid4().hex
+                            set_page("Checkout")
+                            st.rerun()
+                        except ValueError as error:
+                            st.error(str(error))
                     with right:
                         with SessionLocal() as db:
                             customer = get_customer(db)
@@ -250,6 +261,12 @@ with header_bag:
     if st.button(f"Bag  ·  {cart_count}", use_container_width=True):
         set_page("Bag")
         st.rerun()
+nav_cols = st.columns(5, gap="small")
+for col, label, target in zip(nav_cols, ["Home", "Shop", "Bag", "Orders", "Saved"], ["Home", "Shop", "Bag", "Orders & tracking", "Wishlist"]):
+    with col:
+        if st.button(label, key=f"topnav_{target}", type="primary" if page == target else "secondary", use_container_width=True):
+            set_page(target)
+            st.rerun()
 st.markdown("---")
 
 
