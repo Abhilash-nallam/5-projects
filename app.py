@@ -51,48 +51,6 @@ st.session_state.setdefault("last_order_number", "")
 if "navigation_target" in st.session_state:
     st.session_state.page = st.session_state.pop("navigation_target")
 
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-    :root { --ink:#191a18; --muted:#777a73; --cream:#f7f6f2; --line:#e9e7e0; --lime:#d8f36a; --green:#294332; }
-    html, body, [class*="css"] { font-family:'DM Sans',sans-serif; color:var(--ink); }
-    .stApp { background:#fbfaf7; }
-    .block-container { max-width:1420px; padding-top:1.35rem; padding-bottom:3rem; }
-    [data-testid="stSidebar"] { background:#f3f2ed; border-right:1px solid var(--line); }
-    [data-testid="stSidebar"] .block-container { padding-top:1.6rem; }
-    h1,h2,h3 { letter-spacing:-.035em; }
-    h1 { font-family:'Playfair Display',serif; font-size:clamp(2.4rem,5vw,4.6rem)!important; line-height:1.03!important; }
-    h2 { font-size:1.8rem!important; }
-    .brand { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; letter-spacing:-.04em; }
-    .brand-mark { display:inline-grid; place-items:center; background:#d8f36a; width:30px;height:30px;border-radius:50%; margin-right:8px; font-family:'DM Sans'; }
-    .eyebrow { color:#647257; font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
-    .hero { background:linear-gradient(112deg,rgba(18,30,24,.92),rgba(34,54,42,.62)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=88') center 43%/cover; border-radius:24px; min-height:380px; padding:clamp(28px,6vw,76px); display:flex; flex-direction:column; justify-content:center; color:white; }
-    .hero h1 { max-width:700px; margin:.4rem 0 1rem; color:white; }
-    .hero p { color:#eef0e9; max-width:510px; font-size:1.05rem; }
-    .hero .eyebrow { color:#d8f36a; }
-    .promo { background:#d8f36a; border-radius:18px; padding:24px 26px; min-height:140px; color:#19251c; }
-    .dark-promo { background:#21392a; color:white; }
-    .product-title { font-weight:700; font-size:1.02rem; margin:.3rem 0 0; }
-    .muted { color:#777a73; font-size:.85rem; }
-    .price { font-weight:700; font-size:1.07rem; }
-    .old-price { color:#8b8b85; text-decoration:line-through; font-size:.84rem; margin-left:.45rem; }
-    .discount { color:#54702d; font-size:.78rem; font-weight:700; margin-left:.45rem; }
-    .section-label { border-bottom:1px solid #e8e6df; padding-bottom:.65rem; margin:2rem 0 1.15rem; }
-    .store-card { background:#f2f1eb; padding:20px; border-radius:16px; height:100%; }
-    .tracking-card { border:1px solid var(--line); border-radius:16px; padding:20px; background:white; }
-    .step-active { color:#294332; font-weight:700; }
-    .step-muted { color:#989a94; }
-    [data-testid="stMetric"] { background:#f3f2ed; padding:14px 18px; border-radius:14px; }
-    .stButton>button[kind="primary"] { background:#233b2b; border-color:#233b2b; color:white; border-radius:10px; min-height:2.7rem; }
-    .stButton>button { border-radius:10px; }
-    .stTextInput input, .stNumberInput input, .stSelectbox div[data-baseweb="select"] { border-radius:9px; }
-    div[data-testid="stVerticalBlockBorderWrapper"] { border-color:#e9e7e0; border-radius:16px; }
-    @media (max-width: 700px) { .block-container { padding-left:1rem;padding-right:1rem; } .hero{min-height:320px;padding:26px;} }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 ZONES = {
     "Jubilee Hills": (17.4310, 78.4070),
@@ -156,7 +114,7 @@ def render_product_cards(products: list[Product], columns: int = 4, section: str
                         f'<span class="discount">{product.discount_percent}% OFF</span>',
                         unsafe_allow_html=True,
                     )
-                    st.caption(f"★ {product.rating:.1f}  ·  {product.store.name}  ·  15–20 min")
+                    st.caption(f"★ {product.rating:.1f}  ·  {product.store.name}  ·  15–20 min (demo)")
                     st.caption(f"Colours · {product.colors}")
                     size_options = [size.strip() for size in product.sizes.split(",")]
                     selected_size = st.selectbox(
@@ -182,17 +140,17 @@ def render_product_cards(products: list[Product], columns: int = 4, section: str
                             except ValueError as error:
                                 st.error(str(error))
                     if st.button("Buy now", key=f"{section}_buy_{product.id}", use_container_width=True, disabled=product.stock <= 0):
-                        try:
-                            with SessionLocal() as db:
-                                customer = get_customer(db)
-                                add_to_cart(db, customer.id, product.id, selected_size)
-                            st.session_state.checkout_phase = "address"
-                            st.session_state.checkout_key = uuid.uuid4().hex
-                            set_page("Checkout")
-                            st.rerun()
-                        except ValueError as error:
-                            st.error(str(error))
-                    with right:
+                            try:
+                                with SessionLocal() as db:
+                                    customer = get_customer(db)
+                                    add_to_cart(db, customer.id, product.id, selected_size)
+                                st.session_state.checkout_phase = "address"
+                                st.session_state.checkout_key = uuid.uuid4().hex
+                                set_page("Checkout")
+                                st.rerun()
+                            except ValueError as error:
+                                st.error(str(error))
+                        with right:
                         with SessionLocal() as db:
                             customer = get_customer(db)
                             wished = is_wishlisted(db, customer.id, product.id)
@@ -271,6 +229,7 @@ st.markdown("---")
 
 
 if page == "Home":
+    st.markdown('<div class="trustbar"><span>✓ Curated fashion</span><span>✓ Easy checkout</span><span>✓ Track your order</span></div>', unsafe_allow_html=True)
     st.markdown('<div class="market-strip"><b>✦ FASHION MARKET</b><span>Demo storefront · Local delivery in 15–20 min</span></div>', unsafe_allow_html=True)
     st.markdown(
         """
